@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+  
+</head><link rel="stylesheet" href="./style/main.css">
+<body>
+<main>
+
+  <div id="app-container">
+  <div id="app">
+    <h1>Random Quote Generator</h1>
+    <div class="quote-container" v-if="Quote.length >0"><p>{{ Quote }}</p>
+    <p>.{{Author}}</p></div>
+    <button @click="fetchquotes()">Click here</button>
+  </div></div>
+</main>
+  <script type="module">
+    import { createApp, ref } from './dependencies/prod/vue.esm-browser.prod.js'
+
+    createApp({
+      setup() {
+        const Quote = ref('')  
+        const Author = ref("random guy")
+
+       async function fetchquotes(){
+             const response = await fetch('https://dummyjson.com/quotes/random');
+        
+            if (!response.ok) {
+                console.log("error")
+                throw new Error('Network error');
+            }
+            const data = await response.json()
+            console.log(data)
+            Quote.value = data.quote
+            Author.value = data.author
+        }
+
+        return {
+          Quote,
+          Author,
+          fetchquotes
+        }
+      }
+    }).mount('#app')
+  </script>
+
+<footer><p>&copy;kono jules</p></footer>
+</body>
+</html>
+
